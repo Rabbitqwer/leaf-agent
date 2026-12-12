@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">AI 请求路径</title>
+  <desc id="desc">用户操作触发插件调用 AI 网关，网关选择服务与模型并把请求发送给用户配置的服务商；密钥只保存在本机。</desc>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#7aa8c4"/>
+    </marker>
+    <style>
+      .card { fill: #ffffff; stroke: #cfe2ee; stroke-width: 1.5; }
+      .key { fill: #eef8fe; stroke: #cde9f8; stroke-width: 1.2; }
+      .title { font: 600 15px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #16232b; }
+      .text { font: 400 12.5px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #5c6b76; }
+      .wire { stroke: #7aa8c4; stroke-width: 1.6; fill: none; }
+      .note { font: 400 12px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #1f739c; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="300" rx="20" fill="#f8fcfe" stroke="#d9e8f2"/>
+  <text class="title" x="40" y="46">AI 请求路径</text>
+  <text class="text" x="40" y="70">只有用户主动点击或向助手发出指令时才会请求；网关不重试、不自动切换服务。</text>
+
+  <g>
+    <rect class="card" x="40" y="100" width="196" height="120" rx="14"/>
+    <text class="title" x="60" y="132">用户操作</text>
+    <text class="text" x="60" y="158">测试连接</text>
+    <text class="text" x="60" y="180">或向助手发出指令</text>
+    <text class="text" x="60" y="202">可随时取消</text>
+
+    <path class="wire" d="M244 160h40" marker-end="url(#a2)"/>
+
+    <rect class="key" x="292" y="100" width="196" height="120" rx="14"/>
+    <text class="title" x="312" y="132">插件</text>
+    <text class="text" x="312" y="158">ctx.aiGateway.stream</text>
+    <text class="text" x="312" y="180">providerId · model</text>
+    <text class="text" x="312" y="202">messages · signal</text>
+
+    <path class="wire" d="M496 160h40" marker-end="url(#a2)"/>
+
+    <rect class="card" x="544" y="100" width="196" height="120" rx="14"/>
+    <text class="title" x="564" y="132">AI 网关</text>
+    <text class="text" x="564" y="158">六种协议适配</text>
+    <text class="text" x="564" y="180">服务与模型选择</text>
+    <text class="text" x="564" y="202">密钥只在本机</text>
+
+    <path class="wire" d="M748 160h40" marker-end="url(#a2)"/>
+
+    <rect class="card" x="796" y="100" width="164" height="120" rx="14"/>
+    <text class="title" x="816" y="132">服务商</text>
+    <text class="text" x="816" y="158">OpenAI</text>
+    <text class="text" x="816" y="180">Anthropic / Gemini</text>
+    <text class="text" x="816" y="202">Ollama / Azure</text>
+  </g>
+
+  <text class="note" x="40" y="258">Agent 模式：模型输出 JSON 动作 → 宿主执行工具 → 结果作为下一条 user 消息回传，直到 final 或轮次用尽。</text>
+</svg>

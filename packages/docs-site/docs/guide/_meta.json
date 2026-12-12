@@ -1,0 +1,22 @@
+[
+  {
+    "type": "dir-section-header",
+    "name": "start",
+    "label": "使用指南"
+  },
+  {
+    "type": "dir-section-header",
+    "name": "plugins",
+    "label": "插件开发"
+  },
+  {
+    "type": "dir-section-header",
+    "name": "capabilities",
+    "label": "能力接入"
+  },
+  {
+    "type": "dir-section-header",
+    "name": "reference",
+    "label": "参考资料"
+  }
+]

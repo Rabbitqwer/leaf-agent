@@ -1,0 +1,30 @@
+import type { AIProviderPreset } from './types.js'
+
+/** Common OpenAI-compatible and native endpoints; users can edit every field. */
+export const AI_PROVIDER_PRESETS: readonly AIProviderPreset[] = Object.freeze([
+  { id: 'openai', name: 'OpenAI', protocol: 'openai-chat', baseUrl: 'https://api.openai.com/v1', note: '官方 Chat Completions' },
+  { id: 'anthropic', name: 'Anthropic Claude', protocol: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', note: '官方 Messages API' },
+  { id: 'gemini', name: 'Google Gemini', protocol: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', note: '官方 generateContent' },
+  { id: 'deepseek', name: 'DeepSeek', protocol: 'openai-chat', baseUrl: 'https://api.deepseek.com/v1' },
+  { id: 'moonshot', name: 'Moonshot Kimi（国内）', protocol: 'openai-chat', baseUrl: 'https://api.moonshot.cn/v1' },
+  { id: 'moonshot-global', name: 'Moonshot Kimi（Global）', protocol: 'openai-chat', baseUrl: 'https://api.moonshot.ai/v1' },
+  { id: 'zhipu', name: '智谱 GLM', protocol: 'openai-chat', baseUrl: 'https://open.bigmodel.cn/api/paas/v4' },
+  { id: 'qwen', name: '阿里云百炼 / Qwen', protocol: 'openai-chat', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1' },
+  { id: 'qianfan', name: '百度千帆', protocol: 'openai-chat', baseUrl: 'https://qianfan.baidubce.com/v2' },
+  { id: 'hunyuan', name: '腾讯混元', protocol: 'openai-chat', baseUrl: 'https://api.hunyuan.cloud.tencent.com/v1' },
+  { id: 'volcengine', name: '火山方舟 / 豆包', protocol: 'openai-chat', baseUrl: 'https://ark.cn-beijing.volces.com/api/v3' },
+  { id: 'minimax', name: 'MiniMax', protocol: 'openai-chat', baseUrl: 'https://api.minimax.chat/v1' },
+  { id: 'siliconflow', name: '硅基流动 SiliconFlow', protocol: 'openai-chat', baseUrl: 'https://api.siliconflow.cn/v1' },
+  { id: 'openrouter', name: 'OpenRouter', protocol: 'openai-chat', baseUrl: 'https://openrouter.ai/api/v1' },
+  { id: 'groq', name: 'Groq', protocol: 'openai-chat', baseUrl: 'https://api.groq.com/openai/v1' },
+  { id: 'xai', name: 'xAI Grok', protocol: 'openai-chat', baseUrl: 'https://api.x.ai/v1' },
+  { id: 'mistral', name: 'Mistral', protocol: 'openai-chat', baseUrl: 'https://api.mistral.ai/v1' },
+  { id: 'together', name: 'Together AI', protocol: 'openai-chat', baseUrl: 'https://api.together.xyz/v1' },
+  { id: 'fireworks', name: 'Fireworks AI', protocol: 'openai-chat', baseUrl: 'https://api.fireworks.ai/inference/v1' },
+  { id: 'perplexity', name: 'Perplexity', protocol: 'openai-chat', baseUrl: 'https://api.perplexity.ai' },
+  { id: 'nvidia', name: 'NVIDIA NIM', protocol: 'openai-chat', baseUrl: 'https://integrate.api.nvidia.com/v1' },
+  { id: 'ollama', name: 'Ollama（本机）', protocol: 'ollama', baseUrl: 'http://localhost:11434', note: '手机上的 localhost 指向手机自身' },
+  { id: 'lmstudio', name: 'LM Studio（本机）', protocol: 'openai-chat', baseUrl: 'http://localhost:1234/v1' },
+  { id: 'vllm', name: 'vLLM / 自建 OpenAI 兼容', protocol: 'openai-chat', baseUrl: 'http://localhost:8000/v1' },
+  { id: 'azure', name: 'Azure OpenAI', protocol: 'azure-openai', baseUrl: 'https://YOUR-RESOURCE.openai.azure.com', note: '把 YOUR-RESOURCE 换成你的资源名；模型填 deployment 名' },
+])

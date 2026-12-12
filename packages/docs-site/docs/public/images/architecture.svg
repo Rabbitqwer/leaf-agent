@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" role="img" aria-labelledby="title desc">
+  <title id="title">Leaf-Agent 架构</title>
+  <desc id="desc">React 宿主通过 Cordis 内核使用存储、AI、媒体、扩展与原生服务，并连接工作区文件、模型服务商和 Android 原生能力。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#7aa8c4"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #cfe2ee; stroke-width: 1.5; }
+      .accent { fill: #ffffff; stroke: #74c6f0; stroke-width: 2; }
+      .title { font: 600 17px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #16232b; }
+      .small { font: 400 13px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #5c6b76; }
+      .chip { fill: #eef8fe; stroke: #cde9f8; stroke-width: 1; }
+      .chip-text { font: 500 13px 'DM Mono', Consolas, monospace; fill: #1f739c; }
+      .label { font: 600 14px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #1f739c; }
+      .wire { stroke: #7aa8c4; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="938" height="558" rx="20" fill="#f8fcfe" stroke="#d9e8f2"/>
+
+  <!-- Host -->
+  <rect class="box" x="48" y="40" width="844" height="84" rx="16"/>
+  <text class="title" x="76" y="76">Android 宿主 · WebView</text>
+  <text class="small" x="76" y="101">笔记界面、编辑器与设置层</text>
+  <text class="small" x="664" y="76">React 18</text>
+  <text class="small" x="664" y="101">Vite 6 · Capacitor 7</text>
+
+  <path class="wire" d="M470 124v36" marker-end="url(#arrow)"/>
+
+  <!-- Cordis -->
+  <rect class="accent" x="48" y="166" width="844" height="168" rx="18"/>
+  <text class="title" x="76" y="202">Cordis 4.0 内核</text>
+  <text class="small" x="76" y="226">插件加载 · 服务注册 · ctx.effect 生命周期</text>
+
+  <g>
+    <rect class="chip" x="76" y="248" width="118" height="34" rx="9"/><text class="chip-text" x="92" y="270">ctx.ui</text>
+    <rect class="chip" x="208" y="248" width="138" height="34" rx="9"/><text class="chip-text" x="224" y="270">ctx.storage</text>
+    <rect class="chip" x="360" y="248" width="142" height="34" rx="9"/><text class="chip-text" x="376" y="270">ctx.plugins</text>
+    <rect class="chip" x="516" y="248" width="172" height="34" rx="9"/><text class="chip-text" x="532" y="270">ctx.aiGateway</text>
+    <rect class="chip" x="702" y="248" width="150" height="34" rx="9"/><text class="chip-text" x="718" y="270">ctx.media</text>
+
+    <rect class="chip" x="76" y="292" width="168" height="34" rx="9"/><text class="chip-text" x="92" y="314">ctx.extensions</text>
+    <rect class="chip" x="258" y="292" width="198" height="34" rx="9"/><text class="chip-text" x="274" y="314">ctx.screen / virtual</text>
+    <rect class="chip" x="470" y="292" width="150" height="34" rx="9"/><text class="chip-text" x="486" y="314">ctx.secrets</text>
+    <rect class="chip" x="634" y="292" width="218" height="34" rx="9"/><text class="chip-text" x="650" y="314">ctx.shizuku / ctx.agent</text>
+  </g>
+
+  <path class="wire" d="M190 334v34" marker-end="url(#arrow)"/>
+  <path class="wire" d="M470 334v34" marker-end="url(#arrow)"/>
+  <path class="wire" d="M750 334v34" marker-end="url(#arrow)"/>
+
+  <!-- Backends -->
+  <rect class="box" x="48" y="376" width="278" height="146" rx="16"/>
+  <text class="label" x="72" y="408">工作区</text>
+  <text class="small" x="72" y="434">笔记 &lt;标题&gt;.md</text>
+  <text class="small" x="72" y="456">分类 = 子文件夹</text>
+  <text class="small" x="72" y="478">.leaf/index.json · history/</text>
+  <text class="small" x="72" y="500">应用存储或 SAF</text>
+
+  <rect class="box" x="342" y="376" width="256" height="146" rx="16"/>
+  <text class="label" x="366" y="408">AI 服务商</text>
+  <text class="small" x="366" y="434">OpenAI · Anthropic · Gemini</text>
+  <text class="small" x="366" y="456">Ollama · Azure OpenAI</text>
+  <text class="small" x="366" y="478">密钥只在本机</text>
+  <text class="small" x="366" y="500">请求由用户发起</text>
+
+  <rect class="box" x="614" y="376" width="278" height="146" rx="16"/>
+  <text class="label" x="638" y="408">Android 原生</text>
+  <text class="small" x="638" y="434">Shizuku v13+</text>
+  <text class="small" x="638" y="456">VirtualDisplay · 输入注入</text>
+  <text class="small" x="638" y="478">ML Kit 本机 OCR</text>
+  <text class="small" x="638" y="500">Keystore AES-256/GCM</text>
+</svg>

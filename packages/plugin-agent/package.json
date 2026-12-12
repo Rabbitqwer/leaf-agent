@@ -1,0 +1,23 @@
+{
+  "name": "@acme/leaf-agent",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Leaf Agent：通过 AI 网关把自然语言指令转换为笔记与屏幕操作",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.js",
+    "build:plugin": "node scripts/build-plugin.mjs",
+    "package:plugin": "node scripts/build-plugin.mjs && node scripts/package-plugin.mjs"
+  },
+  "dependencies": {
+    "cordis": "4.0.0-rc.15"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "typescript": "~5.8.3"
+  }
+}

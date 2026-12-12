@@ -1,0 +1,12 @@
+{
+  "name": "leaf-agent",
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm --filter @leaf-agent/app dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r --filter \"!@leaf-agent/app\" run build && pnpm -r run test"
+  }
+}

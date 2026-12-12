@@ -1,0 +1,32 @@
+{
+  "id": "com.example.basic",
+  "name": "基础模板",
+  "version": "0.1.0",
+  "category": "工作区",
+  "description": "可构建的第三方插件基础模板：在首页插入卡片，读取笔记数量并一键新建快速笔记。",
+  "author": "Leaf Agent",
+  "homepage": "https://github.com/",
+  "main": "index.js",
+  "settings": [
+    {
+      "key": "title",
+      "label": "卡片标题",
+      "type": "text",
+      "default": "基础模板",
+      "placeholder": "显示在卡片顶部的文字"
+    },
+    {
+      "key": "showCreate",
+      "label": "显示新建按钮",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "folder",
+      "label": "新建笔记分类",
+      "type": "text",
+      "default": "",
+      "placeholder": "留空则使用默认分类"
+    }
+  ]
+}

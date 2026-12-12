@@ -1,0 +1,13 @@
+include ':app'
+include ':capacitor-cordova-android-plugins'
+include ':usage-native'
+project(':usage-native').projectDir = new File('./native-modules/usage-native')
+include ':date-reminder-native'
+project(':date-reminder-native').projectDir = new File('./native-modules/date-reminder-native')
+include ':notification-counter-native'
+project(':notification-counter-native').projectDir = new File('./native-modules/notification-counter-native')
+include ':health-native'
+project(':health-native').projectDir = new File('./native-modules/health-native')
+project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
+
+apply from: 'capacitor.settings.gradle'

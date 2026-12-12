@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" role="img" aria-labelledby="title desc">
+  <title id="title">插件生命周期</title>
+  <desc id="desc">插件包经过校验后默认停用，启用时创建 Fiber 并注册服务与界面，停用或卸载时释放全部资源。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#7aa8c4"/>
+    </marker>
+    <style>
+      .card { fill: #ffffff; stroke: #cfe2ee; stroke-width: 1.5; }
+      .step { fill: #eef8fe; stroke: #cde9f8; stroke-width: 1.2; }
+      .num { font: 700 12px 'DM Mono', Consolas, monospace; fill: #2b8fbe; }
+      .title { font: 600 15px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #16232b; }
+      .text { font: 400 12.5px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #5c6b76; }
+      .wire { stroke: #7aa8c4; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #9fb9c9; stroke-width: 1.4; fill: none; stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="320" rx="20" fill="#f8fcfe" stroke="#d9e8f2"/>
+  <text class="title" x="40" y="46">从安装到卸载</text>
+  <text class="text" x="40" y="70">安装只保存并校验包；启用后才执行代码，生命周期内的资源由 ctx.effect 管理。</text>
+
+  <g>
+    <rect class="card" x="40" y="104" width="168" height="150" rx="14"/>
+    <text class="num" x="60" y="130">01</text>
+    <text class="title" x="60" y="156">插件包</text>
+    <text class="text" x="60" y="180">zip / GitHub</text>
+    <text class="text" x="60" y="200">plugin.json</text>
+    <text class="text" x="60" y="220">单文件入口</text>
+
+    <path class="wire" d="M216 179h42" marker-end="url(#a)"/>
+
+    <rect class="step" x="266" y="104" width="168" height="150" rx="14"/>
+    <text class="num" x="286" y="130">02</text>
+    <text class="title" x="286" y="156">校验并保存</text>
+    <text class="text" x="286" y="180">清单 / 大小</text>
+    <text class="text" x="286" y="200">模块可导入</text>
+    <text class="text" x="286" y="220">默认停用</text>
+
+    <path class="wire" d="M442 179h42" marker-end="url(#a)"/>
+
+    <rect class="card" x="492" y="104" width="168" height="150" rx="14"/>
+    <text class="num" x="512" y="130">03</text>
+    <text class="title" x="512" y="156">用户启用</text>
+    <text class="text" x="512" y="180">ctx.use()</text>
+    <text class="text" x="512" y="200">创建 Fiber</text>
+    <text class="text" x="512" y="220">传入 settings</text>
+
+    <path class="wire" d="M668 179h42" marker-end="url(#a)"/>
+
+    <rect class="step" x="718" y="104" width="168" height="150" rx="14"/>
+    <text class="num" x="738" y="130">04</text>
+    <text class="title" x="738" y="156">运行期</text>
+    <text class="text" x="738" y="180">ctx.provide</text>
+    <text class="text" x="738" y="200">registerMount</text>
+    <text class="text" x="738" y="220">ctx.effect 资源</text>
+  </g>
+
+  <path class="dash" d="M802 262c0 24-330 24-330 0"/>
+  <text class="text" x="560" y="292">停用或卸载 → dispose Fiber → 移除插槽、监听、计时器与样式</text>
+</svg>

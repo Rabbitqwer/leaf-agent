@@ -1,0 +1,13 @@
+.leaf-hello-tip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #1f2933;
+  color: #fff;
+  font: 12px Manrope, system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .18);
+  pointer-events: none;
+}
+
+.leaf-hello-tip.bordered {
+  border: 1px solid rgb(255 255 255 / .38);
+}

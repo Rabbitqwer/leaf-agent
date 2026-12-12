@@ -1,0 +1,47 @@
+{
+  "id": "com.example.ui-kit",
+  "name": "界面模板",
+  "version": "0.1.0",
+  "category": "界面",
+  "description": "可构建的界面/主题模板：在首页、侧边栏和设置页注册卡片，演示主题色、圆角、公共样式与样式表资源。",
+  "author": "Leaf Agent",
+  "main": "index.js",
+  "assets": ["style.css"],
+  "settings": [
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "select",
+      "default": "blue",
+      "options": [
+        { "label": "天蓝", "value": "blue" },
+        { "label": "樱粉", "value": "pink" },
+        { "label": "薄荷", "value": "mint" },
+        { "label": "紫罗兰", "value": "violet" }
+      ]
+    },
+    {
+      "key": "radius",
+      "label": "卡片圆角",
+      "type": "number",
+      "default": 18,
+      "min": 8,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "previewText",
+      "label": "示例文案",
+      "type": "text",
+      "default": "这是一张由界面模板生成的卡片。",
+      "placeholder": "显示在卡片正文"
+    },
+    {
+      "key": "globalTint",
+      "label": "覆盖全局强调色",
+      "type": "boolean",
+      "default": false,
+      "description": "开启后会把 App 的 --accent 变量改成所选颜色；关闭或卸载会恢复。"
+    }
+  ]
+}

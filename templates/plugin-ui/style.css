@@ -1,0 +1,63 @@
+/* 界面模板样式。宿主页面里的主题变量是 RGB 三元组，例如 rgb(var(--accent))。 */
+.leaf-kit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.2rem 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--kit-radius, 18px);
+  background:
+    linear-gradient(160deg, rgb(var(--kit-accent, var(--accent)) / 0.16), rgb(var(--card)) 65%);
+  color: rgb(var(--foreground));
+  box-shadow: 0 6px 20px rgb(var(--kit-accent, var(--accent)) / 0.12);
+  font-size: 0.82rem;
+}
+
+.leaf-kit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.leaf-kit-title {
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.leaf-kit-badge {
+  flex: none;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: rgb(var(--kit-accent, var(--accent)) / 0.18);
+  color: rgb(var(--kit-accent, var(--accent)));
+  font-size: 0.68rem;
+}
+
+.leaf-kit-text {
+  margin: 0;
+  color: rgb(var(--muted-foreground));
+  line-height: 1.5;
+}
+
+.leaf-kit-button {
+  align-self: flex-start;
+  border: none;
+  border-radius: 999px;
+  padding: 0.35rem 0.72rem;
+  background: rgb(var(--kit-accent, var(--accent)));
+  color: rgb(var(--accent-foreground, 255 255 255));
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.leaf-kit-button:active {
+  opacity: 0.8;
+}
+
+.leaf-kit-note {
+  font-size: 0.68rem;
+  opacity: 0.65;
+}

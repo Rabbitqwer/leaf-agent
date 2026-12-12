@@ -1,0 +1,35 @@
+{
+  "id": "com.example.hello",
+  "name": "示例提示",
+  "version": "1.1.0",
+  "category": "工具",
+  "description": "在页面顶部或底部显示一条提示，用来验证插件包安装、设置和热装载。",
+  "author": "Leaf Agent",
+  "main": "index.js",
+  "assets": ["style.css"],
+  "settings": [
+    {
+      "key": "greeting",
+      "label": "提示文字",
+      "type": "text",
+      "default": "示例插件已启用",
+      "placeholder": "输入提示文字"
+    },
+    {
+      "key": "position",
+      "label": "显示位置",
+      "type": "select",
+      "default": "top",
+      "options": [
+        { "label": "顶部", "value": "top" },
+        { "label": "底部", "value": "bottom" }
+      ]
+    },
+    {
+      "key": "bordered",
+      "label": "显示边框",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

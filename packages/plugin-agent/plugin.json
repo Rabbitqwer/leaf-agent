@@ -1,0 +1,65 @@
+{
+  "id": "com.acme.leaf-agent",
+  "name": "AI 助手（Agent）",
+  "version": "0.1.0",
+  "category": "AI",
+  "description": "用自然语言操作笔记，并在 AI 网关与 Shizuku 可用时创建独立虚拟屏：启动应用、读取界面、点击和滑动。高风险操作前会自动确认。",
+  "author": "Acme",
+  "main": "index.js",
+  "settings": [
+    {
+      "key": "showPanel",
+      "label": "显示助手入口",
+      "type": "boolean",
+      "default": true,
+      "description": "关闭后仍提供 ctx.agent 服务，但不注册任何界面。"
+    },
+    {
+      "key": "placement",
+      "label": "入口位置",
+      "type": "select",
+      "default": "sidebar-extra",
+      "options": [
+        { "label": "首页顶部", "value": "home-top" },
+        { "label": "侧边栏底部", "value": "sidebar-extra" },
+        { "label": "设置页顶部", "value": "settings-top" },
+        { "label": "不显示", "value": "none" }
+      ],
+      "description": "App 提供的便捷位置；不是白名单，插件也可以自行定位。"
+    },
+    {
+      "key": "providerId",
+      "label": "AI 服务",
+      "type": "select",
+      "source": "ai-providers",
+      "default": "",
+      "description": "来自 App 的 AI 网关服务列表。先在 设置 → AI 网关 添加服务并启用网关。"
+    },
+    {
+      "key": "model",
+      "label": "默认模型",
+      "type": "select",
+      "source": "ai-models",
+      "dependsOn": "providerId",
+      "default": "",
+      "description": "由所选服务的模型列表提供。建议使用较擅长遵循 JSON 指令的模型。"
+    },
+    {
+      "key": "rounds",
+      "label": "最大轮次",
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "description": "一次任务最多进行多少轮模型思考；每轮内调用工具的次数不设上限，可以批量连续操作。轮次越多越能处理长任务，但消耗更多 token。"
+    },
+    {
+      "key": "confirmWrites",
+      "label": "确认高风险操作",
+      "type": "boolean",
+      "default": true,
+      "description": "删除笔记、覆盖已有内容、屏幕点击前弹出确认。"
+    }
+  ]
+}

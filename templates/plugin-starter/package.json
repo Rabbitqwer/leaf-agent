@@ -1,0 +1,19 @@
+{
+  "name": "@acme/leaf-ticker",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "pnpm run build && node --test test/plugin.test.js"
+  },
+  "dependencies": {
+    "cordis": "4.0.0-rc.15"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}

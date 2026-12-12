@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+  <title id="title">编辑器示意</title>
+  <desc id="desc">笔记编辑器显示标题、富文本正文、待办、图片、语音播放条与底部工具栏。</desc>
+  <defs>
+    <style>
+      .canvas { fill: #eef4f8; }
+      .card { fill: #ffffff; stroke: #dbe8f0; stroke-width: 1.5; }
+      .title { font: 700 26px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #16232b; }
+      .h2 { font: 700 18px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #16232b; }
+      .body { font: 400 14px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #33434e; }
+      .muted { font: 400 12px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #7a8792; }
+      .strong { font-weight: 700; fill: #16232b; }
+      .red { fill: #e5484d; }
+      .pill { fill: #eaf6fd; stroke: #cde9f8; }
+      .tool { fill: #f7fafc; stroke: #e3edf3; }
+      .tool-label { font: 500 13px Manrope, 'Segoe UI', system-ui, sans-serif; fill: #5c6b76; }
+      .icon { fill: #5c6b76; }
+    </style>
+  </defs>
+
+  <rect class="canvas" width="900" height="640" rx="22"/>
+  <rect class="card" x="70" y="34" width="760" height="572" rx="26"/>
+
+  <!-- header -->
+  <path d="M112 74l-10 10 10 10" fill="none" stroke="#16232b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="title" x="118" y="94">旅行清单</text>
+  <rect class="pill" x="692" y="66" width="92" height="34" rx="17"/>
+  <text class="muted" x="713" y="88" style="fill:#1f739c">预览</text>
+
+  <!-- body -->
+  <text class="h2" x="112" y="150">周末安排</text>
+  <text class="body" x="112" y="180">出发前确认：<tspan class="strong">身份证</tspan>、充电宝，<tspan class="red">日落前到达观景台</tspan>。</text>
+  <text class="body" x="112" y="208">周六 07:30 集合，车程约 2 小时。</text>
+
+  <!-- centered line -->
+  <text class="body" x="356" y="244" style="fill:#33434e">—— 记得带相机 ——</text>
+
+  <!-- todo -->
+  <rect x="112" y="268" width="20" height="20" rx="6" fill="#74c6f0"/>
+  <path d="M117 278l4 4 7-8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="body" x="144" y="283" style="text-decoration:line-through;fill:#8b98a3">预订住宿</text>
+  <rect x="112" y="302" width="20" height="20" rx="6" fill="#ffffff" stroke="#c4d3dd" stroke-width="1.6"/>
+  <text class="body" x="144" y="317">下载离线地图</text>
+
+  <!-- image block -->
+  <rect x="112" y="344" width="250" height="104" rx="14" fill="#e6f4fb" stroke="#cde9f8"/>
+  <circle cx="206" cy="386" r="20" fill="#74c6f0" opacity=".55"/>
+  <path d="M150 432l58-46 34 28 40-32 60 50z" fill="#2b8fbe" opacity=".35"/>
+  <text class="muted" x="112" y="470">图片（data URL 内嵌）</text>
+
+  <!-- audio -->
+  <rect x="386" y="344" width="402" height="64" rx="16" fill="#f7fafc" stroke="#e3edf3"/>
+  <path d="M410 366l16 10-16 10z" fill="#16232b"/>
+  <text class="body" x="444" y="384">0:03 / 0:06</text>
+  <rect x="516" y="374" width="232" height="6" rx="3" fill="#dbe8f0"/>
+  <rect x="516" y="374" width="120" height="6" rx="3" fill="#2b8fbe"/>
+  <circle cx="636" cy="377" r="7" fill="#2b8fbe"/>
+  <path d="M766 366v20m6-16v12m6-8v4" stroke="#5c6b76" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- toolbar -->
+  <rect class="tool" x="112" y="500" width="676" height="76" rx="24"/>
+  <g>
+    <rect x="146" y="512" width="34" height="34" rx="11" fill="#eef2f5"/>
+    <path d="M158 534c0-6 4-10 10-10v4a6 6 0 016 6v0" fill="none" stroke="#5c6b76" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M163 522v8a5 5 0 0010 0v-8z" fill="none" stroke="#5c6b76" stroke-width="1.8"/>
+    <text class="tool-label" x="141" y="562">语音</text>
+
+    <rect x="278" y="512" width="34" height="34" rx="11" fill="#eef2f5"/>
+    <rect x="286" y="520" width="18" height="14" rx="3" fill="none" stroke="#5c6b76" stroke-width="1.8"/>
+    <circle cx="295" cy="526" r="4" fill="none" stroke="#5c6b76" stroke-width="1.6"/>
+    <path d="M284 536l6-5 5 4 5-6" fill="none" stroke="#5c6b76" stroke-width="1.6"/>
+    <text class="tool-label" x="273" y="562">图片</text>
+
+    <rect x="410" y="512" width="34" height="34" rx="11" fill="#eef2f5"/>
+    <path d="M421 540l10-18 10 18z" fill="#5c6b76" opacity=".7"/>
+    <text class="tool-label" x="405" y="562">绘画</text>
+
+    <rect x="542" y="512" width="34" height="34" rx="11" fill="#eef2f5"/>
+    <rect x="549" y="519" width="20" height="14" rx="3" fill="none" stroke="#5c6b76" stroke-width="1.8"/>
+    <path d="M553 526l3 3 6-7" fill="none" stroke="#5c6b76" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M549 538h20" stroke="#5c6b76" stroke-width="1.8" stroke-linecap="round"/>
+    <text class="tool-label" x="537" y="562">待办</text>
+
+    <rect x="674" y="512" width="34" height="34" rx="11" fill="#eef2f5"/>
+    <text x="680" y="534" style="font:700 16px Manrope,system-ui;fill:#5c6b76">A</text>
+    <text x="694" y="537" style="font:500 11px Manrope,system-ui;fill:#5c6b76">a</text>
+    <text class="tool-label" x="669" y="562">文字</text>
+  </g>
+  <text class="muted" x="112" y="594">选中文字后，底栏会直接切换为文字设置</text>
+</svg>
